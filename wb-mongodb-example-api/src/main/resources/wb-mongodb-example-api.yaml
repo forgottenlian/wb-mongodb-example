@@ -1,0 +1,78 @@
+openapi: 3.1.0
+info:
+  title: WB-mongodb-example-API
+  description: Request data from worldbank.org
+  version: ${project.version}
+
+tags:
+  - name: Get Country
+    description: Get country data from worldbank.org or from local MongoDB database
+
+paths:
+  /country:
+    post:
+      tags:
+        - Get Country
+      description: Get country data from worldbank.org or from local MongoDB database
+      operationId: getCountry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CountryRequest"
+      responses:
+        "200":
+          description: Successful response with country data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountryResponse"
+        "400":
+          description: Bad request (invalid parameters)
+        "404":
+          description: Country not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountryResponse"
+
+components:
+  schemas:
+    CountryRequest:
+      type: object
+      properties:
+        countryCode:
+          type: string
+          description: The ISO 3166-1 alpha-2 country code (e.g., "US" for the United States)
+        refresh:
+          type: boolean
+          description: If true, fetch fresh data from worldbank.org; if false, use cached data from MongoDB
+          default: false
+      required:
+        - countryCode
+
+    CountryResponse:
+      type: object
+      properties:
+        countryCode:
+          type: string
+          description: The ISO 3166-1 alpha-2 country code
+          example: AG
+        countryName:
+          type: string
+          description: The name of the country
+          example: Antigua and Barbuda
+        region:
+          type: string
+          description: The region of the country
+          example: Latin America and Caribbean
+        capitalCity:
+          type: string
+          description: The capital city of the country
+          example: Saint John's
+        errors:
+          type: array
+          items:
+            type: string
+          description: List of error messages, if any

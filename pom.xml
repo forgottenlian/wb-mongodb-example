@@ -1,0 +1,25 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.forgottenlian.test.wb-mongodb-example</groupId>
+    <artifactId>wb-mongodb-example-parent</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <description>
+       SpringBoot REST + MongoDB + OpenAPI module
+    </description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.version.ignore>(?i).*-(alpha|beta|m|rc)(-?\d+)?</maven.version.ignore>
+    </properties>
+
+    <modules>
+        <module>worldbank-xml-api</module>
+        <module>wb-mongodb-example-api</module>
+        <module>wb-mongodb-example-app</module>
+    </modules>
+</project>

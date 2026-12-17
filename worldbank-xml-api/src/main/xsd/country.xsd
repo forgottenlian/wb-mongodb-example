@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema version="1.0"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://www.worldbank.org"
+    xmlns:wb="http://www.worldbank.org"
+    elementFormDefault="qualified">
+
+    <xs:complexType name="CodeNameType">
+        <xs:simpleContent>
+            <xs:extension base="xs:string">
+                <xs:attribute name="id" type="xs:string" use="required" />
+                <xs:attribute name="iso2code" type="xs:string" use="required" />
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="CountryType">
+        <xs:sequence>
+            <xs:element name="iso2Code" type="xs:string" />
+            <xs:element name="name" type="xs:string" />
+            <xs:element name="region" type="wb:CodeNameType" />
+            <xs:element name="adminregion" type="wb:CodeNameType" />
+            <xs:element name="incomeLevel" type="wb:CodeNameType" />
+            <xs:element name="lendingType" type="wb:CodeNameType" />
+            <xs:element name="capitalCity" type="xs:string" />
+            <xs:element name="longitude" type="xs:decimal" />
+            <xs:element name="latitude" type="xs:decimal" />
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required" />
+    </xs:complexType>
+
+    <xs:element name="countries">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="country" type="wb:CountryType" minOccurs="0" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="page" type="xs:positiveInteger" use="required" />
+            <xs:attribute name="pages" type="xs:positiveInteger" use="required" />
+            <xs:attribute name="per_page" type="xs:positiveInteger" use="required" />
+            <xs:attribute name="total" type="xs:nonNegativeInteger" use="required" />
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
